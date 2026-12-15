@@ -284,6 +284,8 @@
           >Explore the AI lab →</a
         >} @else if(skill===skills[8]){<a
           href="https://github.com/sivaprasad1410"
+          target="_blank"
+          rel="noopener noreferrer"
           class="accent"
           >View GitHub →</a
         >}@else{<code>{{examples[skills.indexOf(skill)][0]}}</code>
@@ -579,12 +581,17 @@ POST /api/transfers
         collaborations. Based in Tamil Nadu, India.
       </p>
       <div class="actions">
-        @for(l of profiles;track l[0]){<a
+        @for(l of profiles;track l[0]){ @if(l[0]==='Email'){
+        <a class="primary" [href]="l[1]" (click)="launchPlane()">{{l[0]}} →</a>
+        } @else {
+        <a
           class="primary"
           [href]="l[1]"
-          (click)="l[0]==='Email' && launchPlane()"
+          target="_blank"
+          rel="noopener noreferrer"
           >{{l[0]}} →</a
-        >}<a class="cta" href="/Siva-Prasad.pdf" download>Download Resume ↓</a>
+        >
+        } }<a class="cta" href="/Siva-Prasad.pdf" download>Download Resume ↓</a>
       </div>
     </div>
     <div class="finish" aria-hidden="true">
