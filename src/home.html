@@ -146,6 +146,12 @@
       alt="An illustrated desk overlooking the hills at golden hour"
     />
     <div class="twilight"></div>
+    <div class="rain" aria-hidden="true"></div>
+    <div class="steam" aria-hidden="true"></div>
+    <div class="lamp" aria-hidden="true"></div>
+    <div class="curtain7" aria-hidden="true"></div>
+    <div class="typing" aria-hidden="true"></div>
+    <div class="keys7" aria-hidden="true"></div>
     <div class="deskLinks" role="group" aria-label="Explore my desk">
       <a
         style="left: 41.5%; top: 86%"
@@ -564,27 +570,34 @@ POST /api/transfers
       /></svg
     ><i class="plane"></i>
   </div>
-  <div class="finish" aria-hidden="true">
-    @for(n of sparks;track n){<i class="spark"></i>}<img
-      width="116"
-      src="/sp.svg"
-      alt=""
-    />
-  </div>
-  <small>07 / Contact</small>
-  <div class="signature closing">Siva Prasad</div>
-  <h2>The next chapter starts<br />with a conversation<span>.</span></h2>
-  <p>
-    I’m open to paid internships, entry-level developer roles and
-    collaborations. Based in Tamil Nadu, India.
-  </p>
-  <div class="actions">
-    @for(l of profiles;track l[0]){<a
-      class="primary"
-      [href]="l[1]"
-      (click)="l[0]==='Email' && launchPlane()"
-      >{{l[0]}} →</a
-    >}<a class="cta" href="/Siva-Prasad.pdf" download>Download Resume ↓</a>
+  <div class="contactStage">
+    <div class="contactCopy">
+      <small>07 / Contact</small>
+      <h2>The next chapter starts<br />with a conversation<span>.</span></h2>
+      <p>
+        I’m open to paid internships, entry-level developer roles and
+        collaborations. Based in Tamil Nadu, India.
+      </p>
+      <div class="actions">
+        @for(l of profiles;track l[0]){<a
+          class="primary"
+          [href]="l[1]"
+          (click)="l[0]==='Email' && launchPlane()"
+          >{{l[0]}} →</a
+        >}<a class="cta" href="/Siva-Prasad.pdf" download>Download Resume ↓</a>
+      </div>
+    </div>
+    <div class="finish" aria-hidden="true">
+      <div class="emblem">
+        <div class="stardust">
+          @for(n of sparks;track n){<i class="spark" [style.--n]="n"></i>}
+        </div>
+        <div class="monogram">
+          <img width="112" height="60" src="/sp.svg" alt="" />
+        </div>
+      </div>
+      <div class="signature closing">Siva Prasad</div>
+    </div>
   </div>
   <div class="cardline">
     <img
@@ -592,7 +605,7 @@ POST /api/transfers
       height="116"
       loading="lazy"
       decoding="async"
-      alt="Private portfolio QR code"
+      alt="Portfolio QR code"
       src="/portfolio-qr.png"
     />
     <div>
@@ -606,7 +619,7 @@ POST /api/transfers
           >Request interview →</a
         >
       </div>
-      <output>{{copied()}}</output>QR opens the owner-only portfolio.
+      <output>{{copied()}}</output>Scan to open my portfolio.
       <details>
         <summary>Keyboard shortcuts</summary>
         D · Developer mode<br />T · 60-second tour<br />N · Light or dark

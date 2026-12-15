@@ -258,7 +258,7 @@ class Home {
     }
   }
   root = inject(ElementRef).nativeElement as HTMLElement;
-  intro = signal(!reduced.matches && !quick() && !scrollY);
+  intro = signal(false);
   sparks = Array.from({ length: 30 }, (_, i) => i);
   skip = () => this.intro.set(false);
   tilt(e: PointerEvent) {
@@ -321,10 +321,10 @@ class Home {
       });
       this.root
         .querySelectorAll(
-          ".cosmos,.visual,.bankStage,living-system,.nightArt,.world,.rail,.grove,.sunrise,.awards",
+          ".cosmos,.visual,.bankStage,living-system,.nightArt,.world,.rail,.grove,.sunrise,.finish,.awards",
         )
         .forEach((el) => this.observed!.observe(el));
-      setTimeout(this.skip, 2100);
+      this.railway();
     });
   }
   private events = new AbortController();
@@ -400,14 +400,15 @@ class Home {
             if (token === this.motionVersion)
               this.cleanMotion = m.animate(this.root);
           })
-          .catch(() => {});
+          .catch((err) => console.warn("Scroll animation unavailable", err));
     }
     this.stop?.();
     this.stop = undefined;
     if (!enabled || this.face !== 3) return;
     try {
       const { mount } = await import("./core");
-      if (v === this.version)
+      if (v === this.version) {
+        this.intro.set(true);
         this.stop = mount(
           this.scene.nativeElement,
           light(),
@@ -415,8 +416,10 @@ class Home {
           this.intro,
           this.skip,
         );
+      }
     } catch {
-      this.quality = "Static";
+      // Use the processor poster if WebGL is unavailable. Keep other motion active.
+      if (v === this.version) this.skip();
     }
   }
   change(value: string) {

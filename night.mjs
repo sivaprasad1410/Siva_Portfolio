@@ -38,7 +38,7 @@ for (let w of [1440, 390, 320, 820]) {
       .filter({ hasText: (await el.innerText()).trim() })
       .waitFor();
   }
-  await l(".hotspot.book").click();
+  await l(".deskLinks button[aria-haspopup]").first().click();
   await p.keyboard.press("Escape");
   await l(".award").click();
   await l(".gallery7[open]").waitFor();

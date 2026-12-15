@@ -280,7 +280,7 @@ export function mount(
     x = e.clientX / innerWidth - 0.5;
     y = e.clientY / innerHeight - 0.5;
   }
-  const start = performance.now();
+  let start: number | undefined;
   function draw(t: number) {
     if (!visible || document.hidden) return;
     id = requestAnimationFrame(draw);
@@ -295,6 +295,7 @@ export function mount(
     core.rotation.z += (-0.61 + x * 0.32 - core.rotation.z) * 0.09;
     core.position.y = 0.06 * Math.sin(t * 0.0016);
     key.intensity = 6 + 1.3 * Math.sin(t * 0.002);
+    start ??= t;
     const phase = intro() ? Math.max(0, 1 - (t - start) / 1450) : 0;
     if (!phase && intro()) done();
     const blend = T.MathUtils.smoothstep(s, 0.035, 0.52);

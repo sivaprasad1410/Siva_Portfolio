@@ -58,7 +58,7 @@ export function animate(root: HTMLElement) {
           scrub: 0.25,
         },
       });
-      for (const name of [".world", "living-system", ".research", ".closing"]) {
+      for (const name of [".world", "living-system", ".research"]) {
         gsap.from(name, {
           transformPerspective: 1000,
           rotationX: 10,
@@ -73,15 +73,6 @@ export function animate(root: HTMLElement) {
           },
         });
       }
-      gsap.from(".closing", {
-        clipPath: "inset(0 100% 0 0)",
-        scrollTrigger: {
-          trigger: ".closing",
-          start: "top 92%",
-          end: "top 57%",
-          scrub: 0.4,
-        },
-      });
     }
     gsap.from(".identity", {
       scrollTrigger: {
