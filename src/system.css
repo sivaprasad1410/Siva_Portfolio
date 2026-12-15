@@ -1,0 +1,380 @@
+:host {
+  display: block;
+  margin: 58px 0 30px;
+  scroll-margin-top: 98px;
+  --state: var(--mint);
+}
+.station {
+  background: linear-gradient(130deg, var(--panel), var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px #0001;
+}
+.stationHead,
+.switches,
+.limits,
+.dial,
+.launch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stationHead {
+  padding: 22px 4%;
+  font-size: 13px;
+  color: var(--mint);
+  flex-wrap: wrap;
+}
+.switches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+.switches button {
+  min-height: 56px;
+  color: var(--muted);
+  padding: 6px;
+  font-weight: 600;
+}
+.switches button[aria-pressed="true"] {
+  background: var(--glow);
+  color: var(--fg);
+  box-shadow: inset 0 -2px var(--red);
+}
+.dual,
+.notes {
+  padding: clamp(22px, 4vw, 62px);
+}
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.dual > * {
+  min-width: 0;
+}
+h3 {
+  font-size: clamp(30px, 3.4vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 14px 0 22px;
+}
+.dial button,
+.choice,
+.parts button,
+.limits button,
+.launch button:not(.primary) {
+  border: 1px solid color-mix(in srgb, var(--muted) 34%, transparent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 42px;
+}
+.dial button {
+  font-size: 24px;
+  width: 46px;
+  padding: 4px;
+}
+strong {
+  font-size: clamp(32px, 3.5vw, 56px);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+input {
+  accent-color: var(--state);
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  height: 22px;
+}
+label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+label input {
+  width: 18px;
+  height: 18px;
+}
+.limits {
+  margin-bottom: 22px;
+}
+.limits button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button[aria-pressed="true"],
+button:not(:disabled):hover {
+  color: var(--ice);
+  border-color: var(--ice);
+}
+.alert {
+  --state: var(--red);
+}
+.meter,
+.tower,
+.receipt {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse at 50% 29%,
+      color-mix(in srgb, var(--state) 13%, transparent),
+      transparent 68%
+    ),
+    var(--bg);
+  transition: background 0.3s;
+}
+.meter b,
+.meter svg,
+.digits {
+  color: var(--state);
+}
+svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  overflow: visible;
+}
+.meter svg {
+  stroke-width: 1px;
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--state) 30%, transparent)
+  );
+}
+.signalDot {
+  animation: travel 2.6s linear infinite;
+}
+@keyframes travel {
+  to {
+    transform: translateX(360px);
+  }
+}
+.alert .signalDot {
+  animation: none;
+  transform: translateX(123px);
+}
+b {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.035em;
+}
+.meter span,
+.receipt button {
+  color: var(--muted);
+  font-size: 14px;
+}
+code {
+  display: block;
+  text-align: left;
+  padding: 16px;
+  line-height: 1.8;
+  font-size: clamp(11px, 1vw, 14px);
+  color: var(--ice);
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border-radius: 12px;
+  width: 100%;
+  min-width: 0;
+}
+em {
+  font-style: normal;
+  color: var(--muted);
+}
+.lit {
+  color: var(--red);
+}
+.digits {
+  border: 1px dashed currentColor;
+  padding: 5px 12px;
+  letter-spacing: 5px;
+  border-radius: 8px;
+}
+.parts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.parts button,
+.launch button {
+  font-size: 14px;
+}
+.parts button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ice) 8%, transparent);
+}
+.launch {
+  margin-top: 22px;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.launch .primary:not(:disabled):hover {
+  color: var(--bg);
+}
+.tower {
+  --state: var(--ice);
+}
+.tower svg {
+  max-height: 320px;
+}
+.tower g {
+  opacity: 0.35;
+  font:
+    600 13px Space,
+    sans-serif;
+  transition: opacity 0.4s;
+}
+.tower .placed {
+  opacity: 1;
+}
+.tower .hot {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.tower b {
+  font-size: 18px;
+  min-height: 46px;
+}
+.choice {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 9px 0;
+  text-align: left;
+}
+.receipt {
+  padding: 40px 24px;
+  --state: var(--ice);
+}
+.receipt strong {
+  color: var(--ice);
+}
+.receipt button {
+  padding: 10px;
+}
+.notes details {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 6px;
+}
+.notes summary {
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.notes p {
+  max-width: 70ch;
+  margin: 0 0 12px;
+}
+.notes code {
+  margin-bottom: 16px;
+}
+@media (max-width: 850px) {
+  .dual {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .switches {
+    grid-template-columns: 1fr 1fr;
+  }
+  .switches button {
+    font-size: 14px;
+    min-height: 46px;
+  }
+  .meter,
+  .receipt,
+  .tower {
+    padding: 16px;
+  }
+  .limits button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .meter svg {
+    max-height: 110px;
+  }
+  .meter {
+    gap: 8px;
+  }
+  .stationHead small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 390px) {
+  .dual,
+  .notes {
+    padding: 14px;
+  }
+  .limits {
+    gap: 4px;
+  }
+  .dial button {
+    width: 36px;
+  }
+  .tower,
+  .meter {
+    padding: 10px;
+  }
+  code {
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signalDot {
+    animation: none;
+  }
+}
+:host-context(.still) .signalDot,
+:host-context(.quick) .signalDot {
+  animation: none;
+}
+.tower text {
+  stroke: none;
+}
+.stationHead span {
+  color: var(--mint);
+}
+.tower {
+  background: radial-gradient(ellipse at center, #102635, #080b14);
+  color: #f5f5ff;
+}
+.tower small {
+  color: #55dfff;
+}
+.tower .placed {
+  animation: seat 0.38s ease-out;
+}
+@keyframes seat {
+  from {
+    opacity: 0.2;
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tower .placed {
+    animation: none;
+  }
+}
+
+:host(:not(.inView)) .signalDot {
+  animation-play-state: paused;
+}

@@ -1,0 +1,222 @@
+<div class="station">
+  <div class="stationHead">
+    <small>SafeBank / Interactive lab</small
+    ><span>● &nbsp; Local simulation</span>
+  </div>
+  <div class="switches">
+    @for(t of tabs;track t){<button
+      [attr.aria-pressed]="tab()===$index"
+      (click)="select($index)"
+    >
+      {{t}}</button
+    >}
+  </div>
+  @switch(tab()){ @case(0){
+  <div class="dual" [class.alert]="otp">
+    <div>
+      <small>01 / New device rule</small>
+      <h3>Can ₹1 change a banking decision?</h3>
+      <p>
+        Move the amount by one rupee. Only the new-device rule is running here.
+      </p>
+      <div class="dial">
+        <button
+          aria-label="Subtract one rupee"
+          [disabled]="amount<=9900"
+          (click)="amount=amount-1"
+        >
+          −</button
+        ><strong>{{money(amount)}}</strong
+        ><button
+          aria-label="Add one rupee"
+          [disabled]="amount>=10100"
+          (click)="amount=amount+1"
+        >
+          +
+        </button>
+      </div>
+      <input
+        aria-label="Transfer amount in rupees"
+        type="range"
+        min="9900"
+        max="10100"
+        step="1"
+        [value]="amount"
+        (input)="amount=+$any($event.target).value"
+      />
+      <div class="limits">
+        @for(n of [9999,10000,10001];track n){<button
+          (click)="amount=n"
+          [attr.aria-pressed]="amount===n"
+        >
+          {{money(n)}}</button
+        >}
+      </div>
+      <label
+        ><input
+          type="checkbox"
+          [checked]="fresh"
+          (change)="fresh=$any($event.target).checked"
+        />
+        Device first used within 24 hours</label
+      >
+    </div>
+    <div class="meter" aria-live="polite">
+      <svg viewBox="0 0 360 138" aria-hidden="true">
+        <path
+          d="M0 70H360 M0 30H60L100 70 M0 110H60L100 70 M260 70L300 30H360 M260 70L300 110H360"
+          stroke="currentColor"
+          opacity=".34"
+          fill="none"
+        />
+        <circle
+          cx="180"
+          cy="70"
+          r="64"
+          fill="none"
+          stroke="currentColor"
+          stroke-dasharray="1 6"
+        />
+        <circle cx="180" cy="70" r="52" stroke="currentColor" fill="#0b1018" />
+        <path
+          d="M180 40L205 50V70Q205 90 180 101Q155 90 155 70V50Z"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        />
+        @if(otp){
+        <path d="M180 56v16m0 6v4" stroke="currentColor" stroke-width="4" />
+        } @else{
+        <path
+          d="M167 69l9 9 17-18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+        }
+        <circle class="signalDot" cx="0" cy="70" r="4" fill="currentColor" />
+      </svg>
+      <b>{{otp?'OTP required':'No OTP from this rule'}}</b>
+      @if(otp){
+      <div class="digits" aria-label="Illustrative OTP prompt">• • • • • •</div>
+      }
+      <span
+        >{{!fresh?'Known device':amount===10000?'Equal to the
+        limit':amount>10000?'Above the limit':'Below the limit'}}</span
+      >
+      <code
+        >NewDeviceRule.java<br /><em [class.lit]="otp"
+          >context.isNewDevice() &amp;&amp;<br />context.getAmount().compareTo(<br />
+          BankRules.NEW_DEVICE_OTP_AMOUNT) &gt; 0</em
+        ></code
+      >
+    </div>
+  </div>
+  } @case(1){
+  <div class="dual build">
+    <div>
+      <small>02 / Architecture</small>
+      <h3>Build my system.</h3>
+      <p>
+        Select eight layers to assemble a payment. AI is an optional preview.
+      </p>
+      <div class="parts">
+        @for(n of names;track n){<button
+          (click)="flip($index)"
+          [attr.aria-pressed]="enabled.has($index)"
+        >
+          {{enabled.has($index)?'✓':'+'}} {{n[0]}}</button
+        >}
+      </div>
+      <div class="launch">
+        <button (click)="fill()">{{ready?'Reset':'Add all eight'}}</button
+        ><button class="primary" [disabled]="!ready" (click)="run()">
+          {{cursor()===-1?'Run application':'Replay'}} →
+        </button>
+      </div>
+    </div>
+    <div class="tower">
+      <small>{{count}} / 8 layers · simulated path</small>
+      <svg viewBox="0 0 360 345" aria-hidden="true">
+        @for(n of names;track n;let i=$index){@let j=8-i;
+        <g
+          [attr.transform]="'translate(0 '+(j*32+12)+')'"
+          [style.color]="names[j][2]"
+          [class.placed]="enabled.has(j)"
+          [class.hot]="cursor()===j"
+        >
+          <path
+            d="M20 34L108 2L197 34L108 66Z"
+            fill="#101827"
+            stroke="currentColor"
+          />
+          <path
+            d="M20 34V42L108 74L197 42V34L108 66Z"
+            fill="currentColor"
+            opacity=".7"
+          />
+          <path
+            d="M55 34L108 15L162 34L108 53Z"
+            fill="currentColor"
+            opacity=".32"
+          />
+          <path d="M197 34H219" stroke="currentColor" />
+          <text x="226" y="38" fill="currentColor">{{names[j][0]}}</text>
+          @if(cursor()===j){
+          <circle cx="108" cy="34" r="7" fill="white" />
+          }
+        </g>
+        }</svg
+      ><b aria-live="polite"
+        >{{cursor()===-1?names[focus][1]:cursor()===enabled.size?'Complete · One
+        debit, one credit':names[cursor()][1]}}</b
+      >
+    </div>
+  </div>
+  } @case(2){
+  <div class="dual">
+    <div>
+      <small>03 / Debug with Siva</small>
+      <h3>The receipt disappeared.</h3>
+      <p>
+        A customer started with ₹10,000. A ₹2,500 payment went through, but the
+        connection dropped before confirmation. What do you do?
+      </p>
+      @for(c of choices;track c){<button
+        class="choice"
+        (click)="answer=$index"
+        [attr.aria-pressed]="answer===$index"
+      >
+        {{c[0]}} <span>→</span></button
+      >}
+    </div>
+    <div class="receipt" aria-live="polite">
+      <small>SB-014 / {{answer<0?'Connection lost':choices[answer][4]}}</small>
+      <strong>{{answer<0?'₹—':choices[answer][3]}}</strong
+      ><b>{{answer<0?'Payment status unknown':choices[answer][1]}}</b>
+      <p>
+        {{answer<0?'Choose a response to see the possible impact on the
+        account.':choices[answer][2]}}
+      </p>
+      @if(answer>=0){<a
+        class="accent"
+        routerLink="/engine"
+        [queryParams]="{scenario:1}"
+        >Trace Siva’s retry logic →</a
+      ><button (click)="answer=-1">Reset</button>}
+    </div>
+  </div>
+  } @case(3){
+  <div class="notes">
+    <small>04 / Engineering decisions</small>
+    <h3>Why I built it this way.</h3>
+    @for(d of decisions;track d){
+    <details name="decision" [open]="$first">
+      <summary>{{d[0]}}</summary>
+      <p>{{d[1]}}</p>
+      <code>{{d[2]}}</code>
+    </details>
+    }
+  </div>
+  } }
+</div>

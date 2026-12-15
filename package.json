@@ -1,36 +1,37 @@
 {
-  "name": "siva-portfolio",
+  "name": "siva-eclipse",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "build": "ng build",
+    "start": "ng serve",
+    "test": "node test.mjs",
+    "lint": "prettier --check src",
+    "prebuild": "node prepare.mjs",
+    "prestart": "node prepare.mjs"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "canvas-confetti": "^1.9.4",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.23.26",
-    "lucide-react": "^0.562.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.4.0"
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "gsap": "^3.15.1",
+    "rxjs": "^7.8.2",
+    "three": "^0.187.0",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@types/react": "^19.2.5",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react-swc": "^4.2.2",
-    "autoprefixer": "^10.4.23",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.18",
-    "vite": "^7.2.4"
+    "@angular/build": "^22.0.0",
+    "@angular/cli": "^22.0.0",
+    "@angular/compiler-cli": "^22.0.0",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@sparticuz/chromium": "^158.0.1",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.0"
   }
 }

@@ -1,0 +1,98 @@
+<button
+  class="orb"
+  aria-label="Ask Siva about the portfolio"
+  (click)="bot.showModal()"
+>
+  <siva-avatar /> Ask Siva
+</button>
+<dialog #bot class="askbox" aria-label="Portfolio assistant">
+  <div>
+    <button class="close" (click)="bot.close()" aria-label="Close assistant">
+      ×</button
+    ><small>Ask Siva / {{method()}}</small>
+    <div class="companion">
+      <siva-avatar [thinking]="typing()||busy()" /><b
+        >{{typing()||busy()?"Thinking…":"Ask Siva"}}</b
+      >
+    </div>
+  </div>
+  <div class="answers" #body>
+    @if(local()){<label class="model"
+      ><input
+        type="checkbox"
+        [checked]="useModel"
+        (change)="useModel=!useModel"
+      />
+      Use browser AI to match questions on this device</label
+    >}
+    <div class="filters">
+      @for(t of topics;track t[0]){<button
+        (click)="ask(t[0]);q.value='';reveal(body)"
+      >
+        {{t[0]}}</button
+      >}
+    </div>
+    @if(question){<strong>{{question}}</strong>}
+    <div aria-live="polite">
+      <p>{{busy()?'Finding the closest portfolio fact…':answer}}</p>
+      @switch(destination){ @case('architecture'){<a
+        class="accent"
+        routerLink="/projects/safebank"
+        (click)="bot.close()"
+        >Inspect architecture →</a
+      >} @case('duplicate'){<a
+        routerLink="/engine"
+        [queryParams]="{scenario:1}"
+        (click)="bot.close()"
+        class="accent"
+        >Replay the duplicate →</a
+      >} @case('ledger'){<a
+        routerLink="/engine"
+        [queryParams]="{scenario:5}"
+        (click)="bot.close()"
+        class="accent"
+        >Inspect a mismatch →</a
+      >} @case('resume'){
+      <div class="actions">
+        <a href="/Siva-Prasad.pdf" download (click)="bot.close()" class="accent"
+          >Download résumé ↓</a
+        ><a href="/Siva-Prasad.pdf" target="_blank" rel="noopener"
+          >View PDF →</a
+        >
+      </div>
+      } @case('demo'){<a routerLink="/demo" (click)="bot.close()" class="accent"
+        >Try SafeBank demo →</a
+      >} @case('github'){<a
+        href="https://github.com/sivaprasad1410"
+        class="accent"
+        target="_blank"
+        rel="noopener"
+        >Open GitHub →</a
+      >} @case('linkedin'){<a
+        href="https://www.linkedin.com/in/sivaprasad-r-ss1410"
+        class="accent"
+        target="_blank"
+        rel="noopener"
+        >Open LinkedIn →</a
+      >} @default{ @if(destination){<a
+        routerLink="/"
+        [fragment]="destination"
+        (click)="bot.close()"
+        class="accent"
+        >Go to {{destination}} →</a
+      >}} }
+    </div>
+  </div>
+  <form
+    class="askform"
+    (submit)="$event.preventDefault();ask(q.value);q.value='';reveal(body)"
+  >
+    <input
+      #q
+      (input)="pulse()"
+      aria-label="Ask about Siva"
+      maxlength="250"
+      placeholder="What has Siva built?"
+    /><button class="primary" type="submit">Ask →</button>
+  </form>
+</dialog>

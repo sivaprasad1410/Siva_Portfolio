@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>SafeBank AI | Sivaprasad R</title>
+<style>@page{size:A4;margin:17mm}body{font:11pt/1.5 Arial;color:#231628}h1{font-size:38pt;letter-spacing:-2px;margin:12px 0 0}b,h2{color:#a31645}h2{font-size:14pt;margin:20px 0 4px}img{width:48%;border-radius:6px}div{display:flex;justify-content:space-between;margin-top:18px}footer{border-top:1px solid #b9acb4;margin-top:22px;padding-top:12px}</style>
+<b>SIVAPRASAD R &nbsp; / &nbsp; JAVA FULL-STACK DEVELOPMENT</b><h1>SafeBank AI</h1>
+Angular · TypeScript · Spring Boot · Spring Data JPA · MySQL
+<h2>The problem</h2>
+A customer may submit a transfer twice, or realize a payment was a mistake. Administrators also need to review suspicious activity without treating every transfer as a confirmed debit.
+<div><img src="public/bank.jpg"><img src="public/account.jpg"></div>
+<small>Local captures of the Angular landing page and account application.</small>
+<h2>How the transfer works</h2>
+The customer previews a payment and submits it to POST /api/transfers. TransferController delegates to TransferService. The service checks for an existing request key and calls FraudCheckService. The result can trigger a block, manual review or OTP challenge. A separate endpoint verifies the one-time code.
+<h2>Design decisions</h2>
+JWT identifies the signed-in caller. Role checks keep administrative actions separate from customer actions. BCrypt protects stored passwords. A transaction record can represent a pending request, so a pending status and a completed debit must be presented differently.
+<h2>What I would verify before production</h2>
+Test simultaneous retries with the same key, cancellation during a hold, account freezes and rejection during manual review. Confirm that balances and ledger entries agree after every outcome.
+<footer>Portfolio demonstration uses sample balances and a local OTP. The original backend was reviewed in source and was not run against a live bank or a production database.<br>sharsiv1410@gmail.com · github.com/sivaprasad1410</footer>

@@ -1,0 +1,97 @@
+<a class="skip" href="#main">Skip to content</a> @if(celebrate()){
+<div class="easter" role="status">
+  <strong>SP ✦</strong>One night. One developer. One dream.
+</div>
+}
+<header>
+  <div class="bar">
+    <a
+      routerLink="/"
+      fragment="home"
+      (click)="tap()"
+      aria-label="Siva Prasad home"
+      ><img width="52" height="30" src="/sp.svg" alt="SP"
+    /></a>
+    <nav [class.open]="menu">
+      @for(n of nav;track n){<a
+        routerLink="/"
+        [fragment]="n.toLowerCase()"
+        (click)="menu=false"
+        [class.here]="current()===n && !router.url.startsWith('/projects')"
+        >{{n}}</a
+      >}<a href="/Siva-Prasad.pdf" download>Resume ↓</a>
+    </nav>
+    <div class="tools">
+      <button class="mode" (click)="mode()" [attr.aria-pressed]="quick()">
+        <i></i>{{quick()?'Full':'Compact'}}<em> mode</em>
+      </button>
+      <button aria-label="Switch theme" (click)="theme()">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"
+          />
+        </svg>
+      </button>
+      <button
+        aria-label="Search commands"
+        title="Commands (Ctrl + K)"
+        (click)="show()"
+      >
+        <svg viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 7 7" />
+        </svg>
+      </button>
+      <button
+        class="hamb"
+        aria-label="Menu"
+        [attr.aria-expanded]="menu"
+        (click)="menu=!menu"
+      >
+        ☰
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><router-outlet /></main>
+<footer>
+  <img width="40" src="/sp.svg" alt="SP" /> The World Behind the Code
+  <button (click)="show(true)">&gt;_ Console</button
+  ><a routerLink="/" fragment="home">Back to top ↑</a>
+</footer>
+<dialog #box aria-label="Portfolio commands">
+  <button class="close" aria-label="Close" (click)="box.close()">×</button
+  ><small>{{terminal?'Developer console':'Command palette'}}</small>
+  <input
+    autofocus
+    aria-label="Command"
+    [placeholder]="terminal?'siva $':'Search commands…'"
+    [formControl]="input"
+    (input)="index=0"
+    (keydown.arrowdown)="move($event,1)"
+    (keydown.arrowup)="move($event,-1)"
+    (keydown.enter)="run(items[index])"
+  />
+  @if(terminal){
+  <pre aria-live="polite">{{output}}</pre>
+  }@else{@for(n of items;track n;let i=$index){<button
+    class="option"
+    [class.active]="index===i"
+    (click)="run(n)"
+  >
+    {{n}} →</button
+  >}@empty{No matching commands}}
+</dialog>
+<portfolio-extras />
+<div class="progress" aria-hidden="true"></div>
+@if(notice()){
+<aside class="savehelp" role="status">
+  <button aria-label="Dismiss" class="close" (click)="notice.set('')">×</button
+  >{{notice()}}
+  <div class="actions">
+    <a [href]="pdf()" download="Siva-Prasad.pdf" class="accent">Save PDF ↓</a
+    ><a [href]="pdf()" target="_blank" rel="noopener">Open PDF →</a>
+  </div>
+</aside>
+}

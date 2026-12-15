@@ -1,0 +1,87 @@
+<section class="engine">
+  <div class="row">
+    <a routerLink="/" fragment="projects">← SafeBank AI</a
+    ><small>Local simulation · Sample funds</small>
+  </div>
+  <h1>Transaction time machine<span>.</span></h1>
+  <div class="row">
+    <label
+      >Scenario
+      <select #pick (change)="choose(pick.selectedIndex)">
+        @for(name of cases;track name;let idx=$index){
+        <option [selected]="idx===scenario()">{{name}}</option>
+        }
+      </select></label
+    ><a routerLink="/demo">Try customer mode →</a>
+  </div>
+  <div class="board">
+    <div class="system">
+      <small>01 / Inspect a layer</small>
+      <div class="stack">
+        @for(layer of layers;track layer[0];let i=$index){<button
+          [class.on]="active()===i"
+          [attr.aria-pressed]="active()===i"
+          (click)="inspect(i)"
+        >
+          <i></i><b>0{{i+1}}</b>{{layer[0]}}<em
+            >{{i===4?'Proposed':'Inspect'}}</em
+          ></button
+        >}
+      </div>
+    </div>
+    <div class="readout">
+      <div class="row">
+        <small>{{selected()===null?'02 / Replay':'02 / Architecture'}}</small
+        ><strong>{{frame().status}}</strong>
+      </div>
+      <div class="explain" aria-live="polite">
+        @if(selected()===null){
+        <h3>{{frame().title}}</h3>
+        <p>{{frame().detail}}</p>
+        <code>{{frame().code}}</code>} @else{
+        <h3>{{layers[active()][0]}}</h3>
+        <p>{{layers[active()][1]}}</p>
+        <code>{{layers[active()][2]}}</code
+        ><button class="accent" (click)="selected.set(null)">
+          Return to step {{pos()+1}} →</button
+        >}
+      </div>
+      <div class="balances" [class.posted]="frame().posted>0">
+        <div>
+          Sender<b>{{money(frame().sender)}}</b
+          ><span>− {{money(frame().posted)}}</span>
+        </div>
+        <div>
+          Receiver<b>{{money(frame().receiver)}}</b
+          ><strong>+ {{money(frame().posted)}}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="timelinebar">
+    <div class="row">
+      <button class="primary" (click)="toggle()">
+        {{running()?'Pause':pos()===frames().length-1?'Replay':'Play'}}
+      </button>
+      <button [disabled]="pos()===0" (click)="seek(pos()-1)">← Back</button>
+      <button [disabled]="pos()===frames().length-1" (click)="seek(pos()+1)">
+        Next →</button
+      ><button (click)="seek(0)">Rewind</button
+      ><small>Step {{pos()+1}} / {{frames().length}}</small>
+    </div>
+    <input
+      type="range"
+      min="0"
+      [max]="frames().length-1"
+      [value]="pos()"
+      #slider
+      (input)="seek(slider.valueAsNumber)"
+      aria-label="Replay position"
+    />
+  </div>
+  <p class="note">
+    Drag the timeline to inspect earlier balances. Steps illustrate the SafeBank
+    source with simplified Java excerpts and request labels. Playback only
+    changes this view.
+  </p>
+</section>

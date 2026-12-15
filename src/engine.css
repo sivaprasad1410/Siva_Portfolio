@@ -1,0 +1,235 @@
+.engine {
+  padding: 34px 0 60px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.engine h1 {
+  font-size: clamp(36px, 4.9vw, 76px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin: 32px 0;
+}
+label,
+select {
+  font-size: 16px;
+}
+select {
+  margin-left: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  max-width: 100%;
+}
+.board {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  margin-top: 20px;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.system,
+.readout {
+  padding: clamp(18px, 2.4vw, 44px);
+  min-width: 0;
+}
+.system {
+  background:
+    radial-gradient(ellipse at 45% 40%, #7b173440, transparent 70%),
+    repeating-linear-gradient(115deg, #a07abb10 0 1px, transparent 1px 27px),
+    var(--bg);
+  perspective: 1000px;
+}
+.stack {
+  margin: 32px 0 8px;
+  transform: rotateX(22deg) rotateZ(-6deg);
+  transform-style: preserve-3d;
+  display: grid;
+  gap: 14px;
+}
+.stack button {
+  position: relative;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: linear-gradient(115deg, #8861792b, transparent), var(--panel);
+  box-shadow:
+    0 7px var(--line),
+    0 14px 22px #08040a36;
+  transition: transform 0.35s;
+  text-align: left;
+}
+.stack i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.stack em {
+  margin-left: auto;
+  color: var(--muted);
+  font: 12px monospace;
+}
+.stack b {
+  color: var(--muted);
+  font: 12px monospace;
+}
+.stack .on {
+  color: var(--cyan);
+  border-color: currentColor;
+  transform: translateZ(28px) translateX(7px);
+  box-shadow:
+    0 6px var(--line),
+    0 0 27px #67e8f92e;
+}
+.on i {
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+strong {
+  color: var(--cyan);
+}
+.explain {
+  min-height: 242px;
+}
+.explain p {
+  font-size: 16px;
+  margin: 10px 0 15px;
+}
+.explain code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 13px;
+  background: var(--bg);
+  border-left: 2px solid var(--cyan);
+  color: var(--cyan);
+  line-height: 1.5;
+}
+.balances {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.balances div {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.balances b {
+  display: block;
+  font-size: clamp(22px, 2vw, 34px);
+  color: var(--fg);
+  margin: 4px 0;
+}
+.timelinebar {
+  padding: 18px 3%;
+  border: 1px solid var(--line);
+  border-radius: 0 0 18px 18px;
+}
+.timelinebar input {
+  margin: 16px 0 0;
+  padding: 0;
+  accent-color: var(--red);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.note {
+  font-size: 14px;
+  max-width: 85ch;
+}
+@media (max-width: 850px) {
+  .board {
+    display: flex;
+    flex-direction: column;
+  }
+  .system {
+    padding: 12px;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    transform: none;
+    gap: 7px;
+    margin: 8px 0;
+  }
+  .stack button {
+    font-size: 12px;
+    padding: 9px;
+    gap: 4px;
+  }
+  .stack button.on {
+    transform: none;
+  }
+  .stack em,
+  .stack b {
+    display: none;
+  }
+  .explain {
+    min-height: 0;
+    margin-bottom: 20px;
+  }
+  .engine .row {
+    font-size: 14px;
+    gap: 9px;
+  }
+  .timelinebar {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    z-index: 2;
+  }
+  .timelinebar small {
+    display: none;
+  }
+  .timelinebar .primary {
+    height: 39px;
+  }
+  .engine select {
+    margin: 5px 0;
+  }
+  .timelinebar input {
+    height: 20px;
+  }
+}
+.balances {
+  position: relative;
+}
+.balances:after {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  content: "";
+  width: 7px;
+  height: 4px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  transition: left 0.85s;
+}
+.balances.posted:after {
+  left: 99%;
+}
+@media (max-width: 850px) {
+  .timelinebar {
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack button,
+  .balances:after {
+    transition: none;
+  }
+}

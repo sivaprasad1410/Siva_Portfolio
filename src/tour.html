@@ -1,0 +1,116 @@
+<dialog
+  #player
+  class="film"
+  aria-label="Portfolio player"
+  (close)="pause();active.set(false)"
+>
+  <button class="close" aria-label="Close player" (click)="player.close()">
+    ×
+  </button>
+  <small
+    >{{short?'SafeBank / Payment simulation':'Recruiter tour /
+    '+chapters[chapter]}}</small
+  >
+  @if(active()){
+  <div class="screening">
+    @switch(chapter){ @case(0){
+    <div>
+      <img class="headshot" src="/sp.svg" alt="Siva Prasad" />
+      <h3>Siva Prasad</h3>
+      Java Full-Stack Developer
+      <p>
+        Final-year MCA student in Nagercoil. I build banking workflows with Java
+        and Angular.
+      </p>
+    </div>
+    } @case(1){
+    <div>
+      <small>Inside a transfer</small>
+      <h3>{{['Angular','Spring Boot','Spring Data JPA','MySQL'][stage]}}</h3>
+      <p>
+        {{['Preview the amount and beneficiary.','Validate the request and apply
+        the fraud rules.','Find any transfer with the same request key.','Store
+        the transaction and ledger entries.'][stage]}}
+      </p>
+      <div class="flow">
+        @for(step of ['UI','API','JPA','SQL'];track step){<b
+          [class.on]="$index===stage"
+          >{{step}}</b
+        >}
+      </div>
+    </div>
+    } @case(2){@for(line of [script[shot]];track line){
+    <div class="cut" [class.hold]="!playing()">
+      <div class="credit">
+        <b>SafeBank</b><i>•• 1410</i><strong>{{line[2]}}</strong
+        ><span>Available balance</span>
+      </div>
+      <div class="flow">
+        <b>SB-014</b><i class="packet" aria-hidden="true"></i
+        ><b class="on">{{line[3]}}</b>
+      </div>
+      <h3>{{line[0]}}</h3>
+      <p>{{line[1]}}</p>
+      @if(shot===4){<a
+        class="accent"
+        routerLink="/engine"
+        [queryParams]="{scenario:1}"
+        (click)="player.close()"
+        >Inspect the simulation →</a
+      >}
+    </div>
+    }} @case(3){
+    <div>
+      <small>NPTEL · IIT Kharagpur</small>
+      <h3>97% · Elite</h3>
+      Programming in Java
+      <p>
+        B.Sc. Computer Science, 2025<br />MCA expected in 2027 · S.T. Hindu
+        College
+      </p>
+    </div>
+    } @case(4){
+    <div>
+      <small>Open to opportunities</small>
+      <h3>Let’s talk.</h3>
+      <p>Paid internships and entry-level developer roles</p>
+      <a class="accent" href="mailto:sharsiv1410@gmail.com"
+        >sharsiv1410&#64;gmail.com</a
+      >
+      <p>
+        <a class="primary" download href="/Siva-Prasad.pdf"
+          >Download Resume ↓</a
+        >
+      </p>
+    </div>
+    } }
+  </div>
+  <input
+    type="range"
+    min="0"
+    [max]="length"
+    [value]="time()"
+    #scrub
+    (input)="jump(+scrub.value)"
+    aria-label="Playback seconds"
+  />
+  <div class="controls">
+    <button (click)="toggle()">
+      {{playing()?'Pause':time()===length?'Replay':'Play'}}
+    </button>
+    <span>{{time()}} / {{length}}s</span>
+    @if(!short && chapter<4){<button (click)="jump(starts[chapter+1])">
+      Next →</button
+    >} <button (click)="jump(length)">Skip to end</button>
+  </div>
+  @if(!short){
+  <div class="chapters">
+    @for(c of chapters;track c){<button
+      [class.accent]="chapter===$index"
+      (click)="jump(starts[$index])"
+    >
+      {{c}}</button
+    >}
+  </div>
+  } }
+</dialog>

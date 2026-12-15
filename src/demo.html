@@ -1,0 +1,105 @@
+<section class="case demo">
+  <a routerLink="/" fragment="projects">← Portfolio</a>
+  <small>Interactive case study / Local simulation</small>
+  <h1>SafeBank AI<span>.</span></h1>
+  <p>
+    Explore a transfer from both sides of the screen. All names and funds are
+    fictional. Use only the sample code shown here.
+  </p>
+  @if(!logged){
+  <article>
+    <h3>Customer preview</h3>
+    <p>
+      Start with ₹5,000. Try OTP verification or switch to a flagged payment and
+      review it as an administrator.
+    </p>
+    <button class="primary" (click)="logged=true">
+      Sign in as demo customer →
+    </button>
+  </article>
+  } @else{
+  <div class="grid">
+    <article>
+      <small
+        >Demo account · {{stage==='review'?'Admin review':'Customer'}}</small
+      >
+      <h3>₹{{balance}} available</h3>
+      @if(stage==='form'){
+      <label
+        >Beneficiary<select #who>
+          <option>Meera</option>
+          <option>Arun</option>
+        </select></label
+      >
+      <label>Amount in ₹<input #n type="number" min="1" value="750" /></label>
+      <label
+        >Scenario<select #path>
+          <option value="otp">OTP verification</option>
+          <option value="review">Suspicious transfer</option>
+        </select></label
+      >
+      <button
+        class="primary"
+        (click)="start(n.valueAsNumber,who.value,path.value)"
+      >
+        Send demo payment →
+      </button>
+      }@else{
+      <p>₹{{amount}} to {{recipient}}</p>
+      @if(stage==='otp'){<label
+        >Sample code · 246810<input
+          autocomplete="off"
+          inputmode="numeric"
+          maxlength="6"
+          #code
+      /></label>
+      <div class="actions">
+        <button class="primary" (click)="verify(code.value)">Verify OTP</button
+        ><button class="cta" (click)="finish(false)">Cancel</button>
+      </div>
+      } @else{
+      <div class="actions">
+        <button class="primary" (click)="finish(true)">Approve</button
+        ><button class="cta" (click)="finish(false)">Reject</button>
+      </div>
+      }} <output aria-live="polite">{{message}}</output>
+    </article>
+    <article>
+      <small>Session history</small>
+      <h3>Transfers</h3>
+      @for(row of history;track $index){
+      <p>{{row.name}} · ₹{{row.amount}} · {{row.status}}</p>
+      }@empty{
+      <p>No settled or declined transfers yet.</p>
+      } <button class="cta" (click)="reset()">Reset demo</button>
+    </article>
+  </div>
+  }
+  <a class="accent" routerLink="/engine">Open transaction time machine →</a>
+  <div id="trace">
+    <h2>Request explorer<span>.</span></h2>
+    <p>
+      Illustrated request path based on the SafeBank source. Select a layer to
+      inspect it. No server requests are made.
+    </p>
+    <button class="primary" (click)="play()">Send request →</button>
+    <div class="grid">
+      <div>
+        @for(item of flow;track item[0];let i=$index){<button
+          class="step"
+          [class.active]="at()===i"
+          (click)="select(i)"
+        >
+          {{i+1}} · {{item[0]}}</button
+        >}
+      </div>
+      <article aria-live="polite">
+        <small>Layer {{at()+1}} / 8</small>
+        <h3>{{flow[at()][0]}}</h3>
+        <p>{{flow[at()][1]}}</p>
+        <code>{{flow[at()][2]}}</code>
+      </article>
+    </div>
+  </div>
+  <a class="accent" routerLink="/projects/safebank">Read case study →</a>
+</section>

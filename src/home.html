@@ -1,0 +1,601 @@
+<profile-tour #tour />
+<div [hidden]="quality==='Static'||quick()" class="filament" aria-hidden="true">
+  <i></i>
+</div>
+<div id="home" [attr.data-mode]="face" [class.still]="quality==='Static'">
+  <div class="hero">
+    <div class="copy">
+      <div class="available"><i></i>Available for opportunities</div>
+      <h1>SIVA <br />PRASAD<span>.</span></h1>
+      <div class="role">Java Full-Stack Developer</div>
+      <p>
+        Every line of code has a human story. Here’s mine, from sunset to
+        sunrise.
+      </p>
+      <div class="actions">
+        <a class="primary" routerLink="/" fragment="projects"
+          >Explore my work
+          <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg></a
+        ><a
+          class="enter"
+          routerLink="/"
+          fragment="system"
+          (click)="system.open(0)"
+          >Enter the system ↓</a
+        ><a class="cta" href="/Siva-Prasad.pdf" download
+          >Download Resume
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v14m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+        ></a>
+      </div>
+      <div class="fast">
+        <button class="accent" (click)="tour.open()">
+          ▷ Explore in 60 seconds</button
+        ><a routerLink="/" fragment="intelligence">AI lab →</a>
+      </div>
+      @if(dev()){<a class="accent" routerLink="/" fragment="inspect"
+        >Inspect SafeBank source ↓</a
+      >}
+      <dialog #room class="room" aria-label="Developer workspace">
+        <button
+          class="close"
+          aria-label="Close workspace"
+          (click)="room.close()"
+        >
+          ×</button
+        ><small>Interactive desk / Select an object</small>
+        <div class="desk">
+          @for(obj of objects;track obj[0]){ @if(obj[2]==='resume'){<a
+            class="paper"
+            download
+            href="/Siva-Prasad.pdf"
+            ><i></i>Résumé ↓</a
+          >} @else{<a
+            [class]="obj[0]"
+            [routerLink]="obj[2]==='trace'?'/demo':'/'"
+            [fragment]="obj[2]"
+            (click)="room.close()"
+            ><i></i>{{obj[1]}}</a
+          >}}
+        </div>
+      </dialog>
+      @if(quick()){
+      <p>
+        MCA 2027 · Nagercoil · NPTEL Java 97% Elite<br />SafeBank AI · Spring
+        Boot / Angular / MySQL<br /><a
+          class="accent"
+          href="mailto:sharsiv1410@gmail.com"
+          >Email me →</a
+        >
+      </p>
+      }
+    </div>
+    <div class="visual">
+      <div class="heroArt" (dblclick)="portrait(2)">
+        <div class="spotlight"></div>
+        @if(face!==3){@for(f of [face];track f){
+        <div
+          class="face"
+          role="img"
+          [attr.aria-label]="faces[f]+' portrait of Siva Prasad'"
+          [style.background-position]="(f*50)+'% center'"
+        ></div>
+        <div class="scanface">
+          <i [style.background-position]="(((f+1)%3)*50)+'% center'"></i>
+        </div>
+        }
+        <div class="codes" aria-hidden="true">
+          <i>public class Siva</i><i>01 / JAVA</i><i>&lt; / &gt;</i>
+        </div>
+        <div class="signature heroSign">Siva Prasad</div>
+        }
+        <div #scene class="scene" [hidden]="face!==3">
+          @if(face===3 && !quick()){
+          <img
+            [src]="light()?'/pearl.webp':'/crimson.webp'"
+            alt="3D Java processor"
+          />}
+        </div>
+      </div>
+      <div class="modes" aria-label="Portrait view">
+        @for(f of faces;track f){<button
+          [attr.aria-pressed]="face===$index"
+          (click)="portrait($index)"
+        >
+          {{f}}</button
+        >}
+      </div>
+    </div>
+    <div class="hud">
+      <a routerLink="/" fragment="about">↓ &nbsp; Scroll to explore</a>
+      <div>
+        <button (click)="sound=!sound;tone()" [attr.aria-pressed]="sound">
+          Sound {{sound?"on":"off"}}
+        </button>
+      </div>
+      <label
+        >Graphics
+        <select
+          [disabled]="reducedMotion"
+          #q
+          aria-label="Graphics quality"
+          (change)="change(q.value)"
+        >
+          @for(n of ['Ultra','Balanced','Eco','Static'];track n){
+          <option [selected]="quality===n">{{n}}</option>
+          }
+        </select></label
+      >
+    </div>
+  </div>
+</div>
+<section id="about">
+  <small>02 / Nagercoil · Dusk</small>
+  <div class="chapter">
+    <h2>After sunset<span>.</span></h2>
+    <p>
+      I’m Sivaprasad R, a final-year MCA student. I work in Tamil and English. I
+      like tracing a request from a button click to the database.
+    </p>
+  </div>
+  <div class="nightArt identity">
+    <img
+      loading="lazy"
+      decoding="async"
+      src="/dawn.webp"
+      alt="An illustrated desk overlooking the hills at golden hour"
+    />
+    <div class="twilight"></div>
+    <div class="rain"></div>
+    <div class="steam"></div>
+    <div class="typing"></div>
+    <div class="lamp"></div>
+    <div aria-hidden="true" class="curtain7"></div>
+    <div aria-hidden="true" class="keys7"></div>
+    @for(loc of locations;track loc){ @if(loc[3]==='journal'){<button
+      class="hotspot book"
+      aria-label="Notebook"
+      (click)="journal.showModal();tone()"
+      [style.left.%]="loc[0]"
+      [style.top.%]="loc[1]"
+    >
+      <i></i><span>Notebook</span></button
+    >} @else{<a
+      class="hotspot"
+      [attr.aria-label]="loc[2]"
+      routerLink="/"
+      [fragment]="loc[3]"
+      (click)="tone()"
+      [style.left.%]="loc[0]"
+      [style.top.%]="loc[1]"
+      ><i></i><span>{{loc[2]}}</span></a
+    >}}
+  </div>
+  <div class="under">
+    <span>Explore the lights on my desk.</span
+    ><button class="workspaceLink" (click)="room.showModal()">
+      Open desk menu →
+    </button>
+  </div>
+  <dialog #journal aria-label="Notebook">
+    <button class="close" aria-label="Close notebook" (click)="journal.close()">
+      ×</button
+    ><small>From my notebook</small>
+    <h3>Why I like backend work</h3>
+    <p>
+      What happens if a payment succeeds but the receipt never arrives?
+      Questions like this are why I study Java. I want to understand the code
+      behind each decision and explain it in simple words.
+    </p>
+    <a
+      routerLink="/"
+      fragment="education"
+      (click)="journal.close()"
+      class="accent"
+      >My journey →</a
+    >
+  </dialog>
+</section>
+<section id="skills" [class.still]="quality==='Static'">
+  <small>03 / Technical skills</small>
+  <h2>Technology city<span>.</span></h2>
+  <div class="world" [class.frozen]="paused()">
+    <div
+      class="mapcity"
+      [style.--cx]="towns[city][0]+'%'"
+      [style.--cy]="towns[city][1]+'%'"
+    >
+      <div class="mapinside">
+        <img
+          loading="lazy"
+          decoding="async"
+          src="/city.svg"
+          alt="Illustrated map of my development stack"
+        />
+        <svg
+          class="traffic"
+          preserveAspectRatio="none"
+          viewBox="0 0 1000 660"
+          aria-hidden="true"
+        >
+          <path
+            d="M30 324L510 564L960 339M80 286L535 59L970 276M206 441L778 155M264 133L824 413M160 364L694 631"
+          />
+        </svg>
+        @for(t of towns;track t){<button
+          [class.picked]="city===$index"
+          [attr.aria-pressed]="city===$index"
+          [style.left.%]="t[0]"
+          [style.top.%]="t[1]"
+          (click)="pick($index)"
+        >
+          {{skills[$index][0]}}</button
+        >}
+      </div>
+    </div>
+    <label class="mobilePick"
+      >Explore a skill<select
+        (change)="pick($any($event.target).selectedIndex)"
+      >
+        @for(sk of skills;track sk){
+        <option [selected]="$index===city">{{sk[0]}}</option>
+        }
+      </select></label
+    >
+    <div class="orbTools">
+      <button (click)="paused.set(!paused())">
+        {{paused()?'Resume':'Pause'}} traffic</button
+      ><a
+        class="buildLink"
+        routerLink="/"
+        fragment="system"
+        (click)="system.open(1)"
+        >Build my system ↓</a
+      >
+    </div>
+    <article aria-live="polite">
+      <small>{{skill[1]}}</small>
+      <h3>{{skill[0]}}</h3>
+      {{skill[2]}}
+      <div class="evidence">
+        @if(city===10){<a routerLink="/" fragment="intelligence" class="accent"
+          >Explore the AI lab →</a
+        >} @else if(skill===skills[8]){<a
+          href="https://github.com/sivaprasad1410"
+          class="accent"
+          >View GitHub →</a
+        >}@else{<code>{{examples[skills.indexOf(skill)][0]}}</code>
+        <a
+          class="accent"
+          [routerLink]="examples[skills.indexOf(skill)][1]"
+          [queryParams]="{scenario:examples[skills.indexOf(skill)][2]}"
+          >See it in SafeBank →</a
+        >} @if(dev() && city<8){<a
+          class="accent"
+          routerLink="/"
+          fragment="inspect"
+          (click)="file=[0,1,2,4,4,3,3,1,0][skills.indexOf(skill)]"
+          >Open code inspector ↓</a
+        >}
+      </div>
+    </article>
+  </div>
+</section>
+<section id="projects" [class.still]="quality==='Static'">
+  <small>04 / Featured project</small>
+  <div class="showcase">
+    <div>
+      <h2>SafeBank AI<span>.</span></h2>
+      <strong>Angular · Java · Spring Boot · MySQL</strong>
+      <p>
+        I built a banking app that gives customers time to cancel eligible
+        transfers to new payees. Administrators can review flagged payments
+        before money moves.
+      </p>
+      <div class="actions">
+        <a class="primary" routerLink="/demo">Try SafeBank demo →</a
+        ><a class="cta" routerLink="/projects/safebank">Read case study</a>
+      </div>
+    </div>
+    <figure>
+      <div class="window"><i></i><i></i><i></i><b>SafeBank / Angular</b></div>
+      <video
+        controls
+        muted
+        playsinline
+        preload="none"
+        poster="/bank.jpg"
+        src="/walkthrough.mp4"
+        aria-label="Silent walkthrough of the SafeBank landing page"
+      ></video>
+      <figcaption>Original frontend · 10-second walkthrough</figcaption>
+    </figure>
+  </div>
+  <living-system #system id="system" />
+  <div class="bankStage">
+    <button (click)="tour.open(true)" aria-label="Play two clicks one debit">
+      <div class="credit">
+        <b>SafeBank</b><i>•• 1410</i><strong>₹2,500</strong
+        ><span>▷ Play film · 15s</span>
+      </div>
+    </button>
+    <div>
+      <small>Break my bank / Simulation</small>
+      <h3>Two clicks. One debit.</h3>
+      <p>Watch a retry, or pick a failure to trace through the stack.</p>
+      <div class="pills">
+        @for(c of challenges;track c){<a
+          routerLink="/engine"
+          [queryParams]="{scenario:paths[$index]}"
+          >{{c}} →</a
+        >}
+      </div>
+      <a class="accent watch" routerLink="/engine"
+        >Transaction time machine →</a
+      >
+    </div>
+  </div>
+  <button class="devSwitch" (click)="toggleDev()" [attr.aria-pressed]="dev()">
+    &lt;/&gt; {{dev()?'Close':'Open'}} developer mode
+  </button>
+  @if(dev()){
+  <article id="inspect">
+    <small>Developer mode / SafeBank</small>
+    <h3>Inside a transfer</h3>
+    <div class="grid">
+      <div>
+        <b>Java & TypeScript excerpts</b>
+        <div class="pills">
+          @for(sample of samples;track sample){<button
+            [class.accent]="file===$index"
+            (click)="file=$index"
+          >
+            {{sample[0]}}</button
+          >}
+        </div>
+        <pre>{{samples[file][1]}}</pre>
+      </div>
+      <div>
+        <b>Illustrative API exchange</b>
+        <pre>
+POST /api/transfers
+{{'{"amount":2500,"idempotencyKey":"SB-014"}'}}
+
+200 OK
+{{'{"status":"COMPLETED","amount":2500}'}}</pre>
+      </div>
+    </div>
+    <p>
+      Angular → TransferController → TransferService → LedgerService → MySQL
+    </p>
+    <p>
+      Data model · A transaction links sender and receiver accounts to matching
+      debit and credit entries.
+    </p>
+    <a routerLink="/engine" [queryParams]="{scenario:5}" class="accent"
+      >Inspect a ledger mismatch →</a
+    >
+  </article>
+  }
+</section>
+<section id="achievements">
+  <small>05 / Trophy room</small>
+  <div class="grid awards">
+    <div>
+      <h2>Programming<br />in Java<span>.</span></h2>
+      <strong class="gold"><span class="score">97</span>% · Elite</strong>
+      <p>NPTEL · IIT Kharagpur<br />January – April 2026 · 12 weeks</p>
+      <div class="actions">
+        <a class="cta" href="/Java-Elite.pdf" target="_blank" rel="noopener"
+          >View certificate</a
+        ><a
+          class="accent"
+          href="https://nptel.ac.in/noc/E_Certificate/NPTEL26CS36S86170064904925204"
+          target="_blank"
+          rel="noopener"
+          >Verify at NPTEL →</a
+        >
+      </div>
+    </div>
+    <button
+      class="award"
+      aria-label="Enlarge certificate"
+      (click)="gallery.showModal()"
+    >
+      <img
+        loading="lazy"
+        decoding="async"
+        width="1000"
+        height="707"
+        src="/elite.jpg"
+        alt="Programming in Java, NPTEL Elite certificate for Sivaprasad R"
+      /><i class="medallion">97%<em>ELITE</em></i>
+    </button>
+  </div>
+  <dialog #gallery class="gallery7" aria-label="Certificate gallery">
+    <button class="close" (click)="gallery.close()" aria-label="Close gallery">
+      ×</button
+    ><small>NPTEL / Programming in Java</small
+    ><img
+      src="/elite.jpg"
+      loading="lazy"
+      decoding="async"
+      alt="Programming in Java certificate"
+    /><a class="accent" href="/Java-Elite.pdf" target="_blank"
+      >Open original PDF →</a
+    >
+  </dialog>
+</section>
+<section id="education">
+  <small>06 / Education · Manonmaniam Sundaranar University</small>
+  <h2>Four stops<span>.</span></h2>
+  <div class="rail">
+    <img
+      src="/rail.svg"
+      loading="lazy"
+      decoding="async"
+      alt="A railway through the hills at golden hour"
+    />
+    <div
+      class="train"
+      [style.transform]="'translateX('+((12.5+station()*25)*100/23)+'%)'"
+    >
+      <i></i><i></i><i></i>
+    </div>
+    <div class="stations">
+      @for(stop of stops;track stop){<button
+        (click)="manual=true;station.set($index);tone()"
+        [attr.aria-pressed]="station()===$index"
+      >
+        {{stop[0]}}</button
+      >}
+    </div>
+  </div>
+  <div class="chapter stop" aria-live="polite">
+    <h3>{{stops[station()][1]}}</h3>
+    <p>{{stops[station()][2]}}</p>
+  </div>
+  @if(manual){<button (click)="manual=false;railway()" class="accent">
+    Follow scroll ↓</button
+  >}
+  <details>
+    <summary>Full education history</summary>
+    <div class="timeline">
+      <h3>Master of Computer Applications</h3>
+      2025 – 2027 (expected) · S.T. Hindu College, Nagercoil
+      <h3>B.Sc. Computer Science</h3>
+      2022 – 2025 · S.T. Hindu College, Nagercoil · CGPA 6.9/10
+    </div>
+    <p>Manonmaniam Sundaranar University</p>
+  </details>
+</section>
+<section id="intelligence">
+  <small>Java + AI / Experiments</small>
+  <h2>Siva Intelligence Lab<span>.</span></h2>
+  <div class="grove">
+    <div class="tree">
+      <img
+        src="/tree.svg"
+        loading="lazy"
+        decoding="async"
+        alt="A luminous tree with roots in Java and new branches in AI"
+      />
+      @for(pt of [[49,87],[49,68],[22,52],[76,46],[28,25],[65,16]];track
+      $index){<button
+        [attr.aria-pressed]="bud===$index"
+        [class.future]="$index>3"
+        (click)="bud=$index;tone()"
+        [style.left.%]="pt[0]"
+        [style.top.%]="pt[1]"
+      >
+        {{branches[$index][0]}}</button
+      >}
+    </div>
+    <article aria-live="polite">
+      <small>{{branches[bud][1]}}</small>
+      <h3>{{branches[bud][0]}}</h3>
+      <p>{{branches[bud][2]}}</p>
+      <a class="accent" routerLink="/" fragment="classifier"
+        >Try local topic matching ↓</a
+      >
+    </article>
+  </div>
+  <div class="grid research" id="classifier">
+    <article>
+      <small>Implemented / Runs locally</small>
+      <h3>How Ask Siva finds a topic</h3>
+      <p>
+        Try the classifier behind Ask Siva. It predicts a portfolio topic from
+        words in your question. The full assistant also uses keyword rules.
+      </p>
+      <label
+        >Test a question<input
+          aria-label="Test a question"
+          maxlength="180"
+          [value]="question()"
+          (input)="question.set($any($event.target).value)"
+      /></label>
+      <div class="pills">
+        @for(q of ['Show my resume','Which frameworks?','Duplicate
+        payment'];track q){<button (click)="question.set(q)">{{q}}</button>}
+      </div>
+      <output aria-live="polite">Topic → {{topic()||'No clear match'}}</output>
+    </article>
+    <div>
+      <small>Planned / Learning roadmap</small> @for(e of experiments;track e){
+      <div class="idea">
+        <b>0{{$index+1}}</b>
+        <div>
+          <strong>{{e[0]}}</strong>
+          <p>{{e[1]}}</p>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="sunrise" [class.fly]="plane()">
+    <img
+      loading="lazy"
+      decoding="async"
+      src="/dawn.webp"
+      alt="Sunrise over the hills and a closed laptop on the desk"
+    /><i class="steam"></i><i class="lid"></i
+    ><svg class="birds" viewBox="0 0 120 42" aria-hidden="true">
+      <path
+        d="M0 6Q10 5 18 16Q24 6 37 6M45 20Q56 21 64 31Q72 21 85 21M87 3Q98 3 104 12Q110 3 120 3"
+      /></svg
+    ><i class="plane"></i>
+  </div>
+  <div class="finish" aria-hidden="true">
+    @for(n of sparks;track n){<i class="spark"></i>}<img
+      width="116"
+      src="/sp.svg"
+      alt=""
+    />
+  </div>
+  <small>07 / Contact</small>
+  <div class="signature closing">Siva Prasad</div>
+  <h2>The next chapter starts<br />with a conversation<span>.</span></h2>
+  <p>
+    I’m open to paid internships, entry-level developer roles and
+    collaborations. Based in Tamil Nadu, India.
+  </p>
+  <div class="actions">
+    @for(l of profiles;track l[0]){<a
+      class="primary"
+      [href]="l[1]"
+      (click)="l[0]==='Email' && launchPlane()"
+      >{{l[0]}} →</a
+    >}<a class="cta" href="/Siva-Prasad.pdf" download>Download Resume ↓</a>
+  </div>
+  <div class="cardline">
+    <img
+      width="116"
+      height="116"
+      loading="lazy"
+      decoding="async"
+      alt="Private portfolio QR code"
+      src="/portfolio-qr.png"
+    />
+    <div>
+      <small>Digital contact card</small>
+      <p>Sivaprasad R · Java Full-Stack Developer</p>
+      <div class="actions">
+        <a download href="/Siva.vcf">Save contact ↓</a
+        ><button (click)="copy()">Copy email</button
+        ><a
+          href="mailto:sharsiv1410@gmail.com?subject=Interview%20invitation&amp;body=Proposed%20date%20and%20time%20%28IST%29%3A%20"
+          >Request interview →</a
+        >
+      </div>
+      <output>{{copied()}}</output>QR opens the owner-only portfolio.
+      <details>
+        <summary>Keyboard shortcuts</summary>
+        D · Developer mode<br />T · 60-second tour<br />N · Light or dark
+        theme<br />Ctrl / Cmd + K · Commands
+      </details>
+    </div>
+  </div>
+</section>

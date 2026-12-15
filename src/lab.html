@@ -1,0 +1,99 @@
+<section id="modules">
+  <small>Product tour</small>
+  <h2>Inside SafeBank<span>.</span></h2>
+  <div class="grid vaultgrid">
+    <button
+      class="vault"
+      [class.unlocked]="opened"
+      (click)="opened=!opened"
+      [attr.aria-expanded]="opened"
+      aria-label="Toggle digital vault"
+    >
+      <div class="chamber">
+        <img src="/sp.svg" width="80" height="44" alt="" /><small
+          >{{selected[0]}}</small
+        >
+      </div>
+      <div class="door">
+        <div class="wheel">
+          @for(i of [0,1,2,3,4,5];track i){<i
+            [style.transform]="'rotate('+i*60+'deg)'"
+          ></i
+          >}<b>SP</b>
+        </div>
+      </div>
+      <strong>{{opened?'Close vault':'Open vault'}} →</strong>
+    </button>
+    <div>
+      <div class="modules">
+        @for(m of modules;track m[0]){<button
+          (click)="selected=m;opened=true"
+          [attr.aria-pressed]="selected===m"
+          [class.active]="selected===m"
+        >
+          {{m[0]}}</button
+        >}
+      </div>
+      <article aria-live="polite">
+        <small>{{selected[1]}}</small>
+        <h3>{{selected[0]}}</h3>
+        {{selected[2]}}
+      </article>
+    </div>
+  </div>
+</section>
+<section id="engineering">
+  <small>Engineering decisions</small>
+  <h2>Behind the code<span>.</span></h2>
+  <div class="grid">
+    <div>
+      <h3>One transfer, three outcomes</h3>
+      <p>
+        A locked account and a suspicious payment call for different responses.
+        I built account controls and transaction review as separate tools in
+        SafeBank AI.
+      </p>
+      @for(d of [['Why JWT?','A signed token lets the API identify a caller
+      across requests. Ownership and role checks still belong on the
+      server.'],['Why MySQL?','Moving funds changes two balances. A database
+      transaction can commit both writes together or roll them back
+      together.'],['Why Spring Boot?','Controllers handle HTTP, services hold
+      the transfer rules and repositories isolate persistence. That separation
+      makes the rules easier to test.'],['What if someone taps twice?','The
+      service checks the idempotency key and returns the existing transfer when
+      a request is repeated.']];track d[0]){
+      <details>
+        <summary>{{d[0]}}</summary>
+        <p>{{d[1]}}</p>
+      </details>
+      }
+    </div>
+    <article>
+      <small>API playground · Local simulation</small>
+      <h3>POST /api/transfers</h3>
+      Illustrative endpoint. Each run starts with ₹5,000 and a verified OTP.
+      <label
+        >Amount in ₹<input
+          type="number"
+          min="1"
+          value="750"
+          #amount
+          (input)="result=''"
+      /></label>
+      <label
+        >Scenario<select #scenario (change)="result=''">
+          <option>Approved</option>
+          <option>Review required</option>
+          <option>Frozen account</option>
+        </select></label
+      >
+      <button
+        class="primary"
+        (click)="send(amount.valueAsNumber,scenario.value)"
+      >
+        Simulate transfer →
+      </button>
+      <output aria-live="polite">{{result}}</output>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <linearGradient id="violetJacket">
+      <stop stop-color="#532998" />
+      <stop offset="1" stop-color="#ad7aff" />
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="49" fill="#29154b" />
+  <path d="M14 97Q18 70 50 70T86 97Z" fill="url(#violetJacket)" />
+  <path
+    d="M33 74l17 18 17-18"
+    stroke="#dbbbff"
+    stroke-width="3"
+    fill="#29153d"
+  />
+</svg>
+<div class="bob">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="17" cy="48" r="8" fill="#bc693f" />
+    <circle cx="82" cy="48" r="8" fill="#bc693f" />
+    <rect x="17" y="13" width="66" height="67" rx="29" fill="#da8750" />
+    <path
+      d="M17 46Q20 65 33 64Q50 52 67 64Q80 65 83 46Q84 83 50 83Q16 83 17 46"
+      fill="#281728"
+    />
+    <g fill="#180f20">
+      @for(pt of
+      [[20,26],[33,16],[48,14],[62,15],[74,20],[81,30],[50,23],[32,25]];track
+      $index){
+      <circle [attr.cx]="pt[0]" [attr.cy]="pt[1]" r="13" />
+      }
+    </g>
+    <path
+      d="M26 42Q33 38 40 41M58 41Q67 38 73 42"
+      fill="none"
+      stroke="#2c1923"
+      stroke-width="4"
+    />
+    @if(thinking){
+    <circle cx="50" cy="67" r="4" fill="#ed9d87" />
+    }@else{
+    <path d="M40 65Q50 68 60 65Q50 78 40 65" fill="white" />
+    }
+  </svg>
+  <div class="wink">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="34" cy="50" r="6" fill="#241727" />
+      <circle cx="65" cy="50" r="6" fill="#241727" />
+      <circle cx="36" cy="48" r="2" fill="white" />
+      <circle cx="67" cy="48" r="2" fill="white" />
+    </svg>
+  </div>
+</div>
+<div class="wave7">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="#e69459">
+      <path
+        d="M84 94Q79 85 77 78Q75 73 80 76L83 79L82 67Q82 62 86 66L87 74L89 63Q91 59 93 64L92 75L96 67Q100 65 100 70L98 84L94 95Z"
+      />
+    </g>
+  </svg>
+</div>
