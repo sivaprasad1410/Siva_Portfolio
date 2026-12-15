@@ -15,6 +15,7 @@
             "assets": [{ "glob": "**/*", "input": "public" }],
             "styles": ["src/style.css","src/night.css"],
             "outputPath": "dist",
+            "optimization": { "styles": { "inlineCritical": false } },
             "outputHashing": "all",
             "budgets": [{ "type": "initial", "maximumError": "950kB" }]
           }
