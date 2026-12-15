@@ -98,13 +98,6 @@ class Home {
       "I expect to finish my MCA in 2027. I’m looking for a role where I can build and maintain Java applications.",
     ],
   ];
-  locations = [
-    [36, 70, "Laptop", "skills"],
-    [7, 70, "Books", "education"],
-    [6, 22, "Certificate", "achievements"],
-    [33, 87, "Notebook", "journal"],
-    [51, 84, "Phone", "contact"],
-  ] as const;
   branches = [
     [
       "Core Java",
