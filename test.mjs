@@ -26,7 +26,26 @@ await p.addInitScript(() => {
 });
 p.setDefaultTimeout(45000);
 const url = "http://127.0.0.1:4237";
+// Reproduce the headers used on Vercel, including the ban on inline scripts.
+const config = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+const headers = Object.fromEntries(
+  config.headers.find((rule) => rule.source === "/(.*)").headers
+    .map(({ key, value }) => [key.toLowerCase(), value]),
+);
+await p.route(url + "/", async (route) => {
+  const response = await route.fetch();
+  await route.fulfill({ response, headers: { ...response.headers(), ...headers } });
+});
 await p.goto(url);
+await p.locator("h1").first().waitFor();
+assert.ok(
+  await p.evaluate(() =>
+    Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
+      (link) => link.sheet && !link.disabled && matchMedia(link.media || "all").matches,
+    ),
+  ),
+  "The screen stylesheet must be active under the production CSP",
+);
 await p.locator(".modes button").last().click();
 await p.waitForSelector('canvas[style*="opacity: 1"]');
 await p.waitForTimeout(2200);
