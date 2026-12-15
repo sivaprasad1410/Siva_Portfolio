@@ -146,48 +146,52 @@
       alt="An illustrated desk overlooking the hills at golden hour"
     />
     <div class="twilight"></div>
-  </div>
-  <div class="deskLinks" role="group" aria-label="Explore my desk">
-    <a routerLink="/" fragment="skills" (click)="tone()"
-      ><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M8 5 2 12l6 7M16 5l6 7-6 7M14 3l-4 18" /></svg
-      >Skills</a
-    >
-    <a routerLink="/" fragment="education" (click)="tone()"
-      ><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6M22 9v7" /></svg
-      >Education</a
-    >
-    <a routerLink="/" fragment="achievements" (click)="tone()"
-      ><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M18 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM8 14l-1 8 5-3 5 3-1-8"
-        /></svg
-      >Awards</a
-    >
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      (click)="journal.showModal();tone()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h3" /></svg
-      >Notebook
-    </button>
-    <a routerLink="/" fragment="contact" (click)="tone()"
-      ><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M2 5h20v14H2zM2 6l10 8 10-8" /></svg
-      >Contact</a
-    >
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      (click)="room.showModal();tone()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
-      >Desk menu
-    </button>
+    <div class="deskLinks" role="group" aria-label="Explore my desk">
+      <a
+        style="left: 41.5%; top: 86%"
+        routerLink="/"
+        fragment="skills"
+        (click)="tone()"
+        ><span>Skills</span></a
+      >
+      <a
+        style="left: 21.5%; top: 81%"
+        routerLink="/"
+        fragment="education"
+        (click)="tone()"
+        ><span>Education</span></a
+      >
+      <a
+        style="left: 16.5%; top: 57%"
+        routerLink="/"
+        fragment="achievements"
+        (click)="tone()"
+        ><span>Awards</span></a
+      >
+      <button
+        style="left: 57.8%; top: 82.5%"
+        type="button"
+        aria-haspopup="dialog"
+        (click)="journal.showModal();tone()"
+      >
+        <span>Notebook</span>
+      </button>
+      <a
+        style="left: 83%; top: 65%"
+        routerLink="/"
+        fragment="contact"
+        (click)="tone()"
+        ><span>Contact</span></a
+      >
+      <button
+        style="left: 5.4%; top: 73%"
+        type="button"
+        aria-haspopup="dialog"
+        (click)="room.showModal();tone()"
+      >
+        <span>Desk menu</span>
+      </button>
+    </div>
   </div>
   <dialog #journal aria-label="Notebook">
     <button class="close" aria-label="Close notebook" (click)="journal.close()">
